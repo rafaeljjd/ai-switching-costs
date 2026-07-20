@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "AI Usage Study",
+  "version": "0.1.0",
+  "description": "Research extension for an academic study of AI assistant usage. Records task categories, never prompt text.",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "alarms", "tabs", "offscreen"],
+  "host_permissions": ["https://claude.ai/*", "https://chatgpt.com/*", "__BACKEND_ORIGIN__/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Usage Study"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["content-claude.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["content-chatgpt.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["worker.js", "onnx-backend.js", "models/*", "ort/*"],
+      "matches": ["https://claude.ai/*", "https://chatgpt.com/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

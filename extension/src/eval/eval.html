@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Classifier eval (research only)</title>
+    <link rel="stylesheet" href="study.css" />
+  </head>
+  <body>
+    <div class="wrap" style="max-width: 900px">
+      <div class="banner">
+        Research-team tool. Runs the current classifier over a labelled fixture
+        you supply. It never touches participant data and stores nothing.
+      </div>
+      <h1>Task-classifier evaluation</h1>
+      <div class="card">
+        <p>
+          Load a JSONL fixture. Each line:
+          <code>{"session":"s1","text":"…","label":"coding"}</code>. The label
+          window for each row is reconstructed from the <em>gold</em> labels of
+          earlier rows in the same session, matching how the model was trained
+          (see docs/EVAL.md).
+        </p>
+        <div class="row">
+          <label class="secondary" style="padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px">
+            Choose fixture…
+            <input id="file" type="file" accept=".jsonl,.json,.txt" class="hidden" />
+          </label>
+          <select id="impl">
+            <option value="placeholder">placeholder classifier</option>
+            <option value="onnx">onnx classifier</option>
+          </select>
+          <button id="run" disabled>Run evaluation</button>
+          <span class="spacer"></span>
+          <button id="csv" class="secondary" disabled>Download CSV</button>
+        </div>
+        <p id="status" class="status-line"></p>
+      </div>
+      <div id="results"></div>
+    </div>
+    <script type="module" src="eval.js"></script>
+  </body>
+</html>

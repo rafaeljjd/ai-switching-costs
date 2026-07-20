@@ -1,0 +1,47 @@
+# Local development and single-box production are the same shape.
+#
+# For production, point the two bind mounts at an ENCRYPTED volume (LUKS on
+# Linux, or an encrypted EBS/persistent disk). The application does not encrypt
+# the SQLite file itself; that is the volume's job, and it is what the IRB
+# data-management section should describe.
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:8787:8787'
+    environment:
+      NODE_ENV: production
+      # REQUIRED. Generate with: openssl rand -base64 32
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?set ADMIN_TOKEN in backend/.env}
+      # The extension's origin, known after the first unpacked load:
+      #   chrome-extension://<id>
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      BLOCK_SIZE: ${BLOCK_SIZE:-4}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - ./data:/data
+      - ./backups:/backups
+      - ./config:/app/backend/config
+
+  # Nightly snapshot. Backups are plain SQLite files, which is what lets the
+  # withdrawal purge job delete a single participant from them exactly rather
+  # than discarding whole snapshots.
+  backup:
+    image: alpine:3.20
+    restart: unless-stopped
+    depends_on:
+      - api
+    volumes:
+      - ./data:/data:ro
+      - ./backups:/backups
+    command: >
+      sh -c "apk add --no-cache sqlite >/dev/null &&
+             while true; do
+               sleep 86400;
+               sqlite3 /data/study.db \".backup '/backups/study-$$(date +%%Y%%m%%dT%%H%%M%%S).db'\";
+               ls -1t /backups/study-*.db | tail -n +31 | xargs -r rm --;
+             done"

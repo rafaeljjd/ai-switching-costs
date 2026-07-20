@@ -1,0 +1,32 @@
+{
+  "name": "ai-switching-costs",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Phase 2 field experiment instrumentation: MV3 research extension + study backend.",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "backend",
+    "extension"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run build --workspace shared && npm run build --workspace backend && npm run build --workspace extension",
+    "build:shared": "npm run build --workspace shared",
+    "emit:contract": "npm run emit:contract --workspace shared",
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:extension": "npm run dev --workspace extension",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "eslint": "^9.17.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.1",
+    "vitest": "^4.1.10"
+  }
+}

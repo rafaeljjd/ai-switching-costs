@@ -1,1 +1,25 @@
 data
+
+# Node / build
+node_modules/
+**/node_modules/
+extension/dist/
+shared/dist/
+*.tsbuildinfo
+
+# Backend runtime state — MUST NOT be committed (contains participant data)
+backend/data/
+backend/backups/
+backend/config/remote-config.json
+backend/.env
+*.db
+*.db-wal
+*.db-shm
+
+# Model artefacts (large binaries; delivered out of band)
+extension/assets/models/
+extension/assets/ort/
+
+# OS
+.DS_Store
+**/.DS_Store

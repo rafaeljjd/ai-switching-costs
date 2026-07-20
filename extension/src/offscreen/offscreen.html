@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Classifier host</title>
+  </head>
+  <body>
+    <!--
+      Invisible host document. It exists only because MV3 gives a service
+      worker no reliable place to run a Web Worker: the worker cannot be
+      created from a content script (cross-origin), and the service worker
+      itself can be evicted mid-inference. The offscreen document is the one
+      context that can own a long-lived worker.
+    -->
+    <script type="module" src="offscreen.js"></script>
+  </body>
+</html>

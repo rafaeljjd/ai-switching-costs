@@ -1,0 +1,17 @@
+{"session": "p001-s1", "text": "write a python function to parse this CSV and return a dataframe", "label": "coding"}
+{"session": "p001-s1", "text": "fix this", "label": "coding"}
+{"session": "p001-s1", "text": "now add a unit test for the empty-file case", "label": "coding"}
+{"session": "p001-s2", "text": "help me write a cover letter for a data science role", "label": "writing_editing"}
+{"session": "p001-s2", "text": "make it shorter and less formal", "label": "writing_editing"}
+{"session": "p002-s1", "text": "what is the capital of Australia", "label": "information_seeking"}
+{"session": "p002-s1", "text": "and its population", "label": "information_seeking"}
+{"session": "p002-s2", "text": "explain how gradient descent works to someone new to ML", "label": "learning_explanation"}
+{"session": "p002-s2", "text": "can you give an analogy", "label": "learning_explanation"}
+{"session": "p003-s1", "text": "analyse this sales data and tell me which region is underperforming", "label": "data_analysis"}
+{"session": "p003-s1", "text": "now break it down by quarter", "label": "data_analysis"}
+{"session": "p003-s2", "text": "give me 10 startup ideas in the climate space", "label": "brainstorming_ideation"}
+{"session": "p004-s1", "text": "should I take the job offer or stay at my current company", "label": "personal_advice"}
+{"session": "p004-s2", "text": "draft an email to reschedule tomorrow's meeting to Thursday", "label": "admin_planning"}
+{"session": "p005-s1", "text": "translate this paragraph into French", "label": "translation_language"}
+{"session": "p005-s2", "text": "write a short poem about the sea at night", "label": "creative"}
+{"session": "p006-s1", "text": "describe what's in this image", "label": "image_media"}
